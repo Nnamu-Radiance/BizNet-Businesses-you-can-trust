@@ -17,31 +17,60 @@ class job :
     def operand2(self) -> int:
         return self.__operand2
 
+
+def chunk_list(data, size=1):
+    """Yield chunks of the given size."""
+    for i in range(0, len(data), size):
+        yield data[i:i+size]
+
 def run(operator, num1, num2):
     with grpc.insecure_channel('localhost:50051') as channel:
         stub = calculator_pb2_grpc.CalculatorStub(channel)
-        if (operator == "add"):
+
+        # --- CHUNK MODE ---
+        if isinstance(num1, list) and isinstance(num2, list):
+            print(f"\n🔹 Processing {operator.upper()} in chunks...")
+
+            for a, b in zip(chunk_list(num1), chunk_list(num2)):
+                x = a[0]
+                y = b[0]
+
+                if operator == "add":
+                    response = stub.Add(calculator_pb2.AddRequest(num1=x, num2=y))
+                elif operator == "sub":
+                    response = stub.Sub(calculator_pb2.AddRequest(num1=x, num2=y))
+                elif operator == "mul":
+                    response = stub.Mul(calculator_pb2.AddRequest(num1=x, num2=y))
+                elif operator == "div":
+                    response = stub.Div(calculator_pb2.AddRequest(num1=x, num2=y))
+                elif operator == "mod":
+                    response = stub.Mod(calculator_pb2.AddRequest(num1=x, num2=y))
+                else:
+                    print("Invalid operator")
+                    return
+
+                print(f"Chunk ({x}, {y}) → {response.result}")
+
+            return  # important: do not run normal mode after chunk mode
+
+        # --- NORMAL MODE ---
+        if operator == "add":
             response = stub.Add(calculator_pb2.AddRequest(num1=num1, num2=num2))
-        elif (operator == "sub"):
+        elif operator == "sub":
             response = stub.Sub(calculator_pb2.AddRequest(num1=num1, num2=num2))
-        elif (operator == "mul"):
+        elif operator == "mul":
             response = stub.Mul(calculator_pb2.AddRequest(num1=num1, num2=num2))
-        elif (operator == "div"):
+        elif operator == "div":
             response = stub.Div(calculator_pb2.AddRequest(num1=num1, num2=num2))
-        elif (operator == "mod"):
+        elif operator == "mod":
             response = stub.Mod(calculator_pb2.AddRequest(num1=num1, num2=num2))
         else:
             print("Invalid operator")
-            exit()
-    print(f"Result: {response.result}")
+            return
 
-# if __name__ == '__main__':
-#     # Get user Input 
-#     operand = sys.argv[1]
-#     num1 = sys.argv[2]
-#     num2 = sys.argv[3]
-#     # print(f"operand = {operand},  num1 = {num1}, num2 = {num2}")
-#     run(operand, num1, num2)
+        print(f"Result: {response.result}")
+
+
 
 if __name__ == '__main__':
     # threads created to handle concurrent requests

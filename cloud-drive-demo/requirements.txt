@@ -1,0 +1,8 @@
+# Note: grpcio may not provide prebuilt wheels for very new Python versions (e.g. CPython 3.13).
+# If you run into installation issues, create a Python 3.11 venv or download a matching cp313 wheel.
+grpcio==1.56.0
+grpcio-tools==1.56.0
+protobuf==4.24.0
+pyyaml
+passlib[bcrypt]
+# sqlite3-binary==0.0.0   # sqlite3 is part of the Python stdlib; remove or replace with pysqlite3-binary if you intended that
