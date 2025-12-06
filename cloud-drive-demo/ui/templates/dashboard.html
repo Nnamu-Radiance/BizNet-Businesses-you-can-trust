@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Drive - Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .upload-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        input[type="file"] {
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .links {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        a {
+            padding: 10px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            text-align: center;
+            display: block;
+        }
+        a:hover {
+            background-color: #0b7dda;
+        }
+        a.logout {
+            background-color: #f44336;
+            grid-column: 1 / -1;
+        }
+        a.logout:hover {
+            background-color: #da190b;
+        }
+        .message-badge {
+            background-color: #ff9800;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        a.messages {
+            position: relative;
+        }
+    </style>
+    <script>
+        function updateUnreadCount() {
+            fetch('/api/unread-count')
+                .then(response => response.json())
+                .then(data => {
+                    const messagesLink = document.querySelector('a[href="/messages"]');
+                    const badge = messagesLink.querySelector('.message-badge');
+                    if (data.count > 0) {
+                        badge.textContent = data.count;
+                        badge.style.display = 'inline-flex';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                });
+        }
+        
+        window.onload = function() {
+            updateUnreadCount();
+            setInterval(updateUnreadCount, 5000);
+        };
+    </script>
+</head>
+<body>
+<h2>Welcome {{ username }}</h2>
+
+<div class="upload-section">
+    <h3>Upload File</h3>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload</button>
+    </form>
+</div>
+
+<div class="links">
+    <a href="/list">My Files</a>
+    <a href="/messages" class="messages">
+        Messages
+        <span class="message-badge" style="display: none;">0</span>
+    </a>
+    <a href="/share-file">Share File</a>
+    <a href="/shared-with-me">Shared with Me</a>
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+</body>
+</html>

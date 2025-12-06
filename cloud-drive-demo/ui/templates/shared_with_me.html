@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Drive - Shared with Me</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .files-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .file-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .file-info {
+            flex-grow: 1;
+        }
+        .file-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .file-from {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        .file-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .download-btn {
+            padding: 8px 15px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .download-btn:hover {
+            background-color: #0b7dda;
+        }
+        .no-files {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        a:hover {
+            background-color: #455A64;
+        }
+    </style>
+</head>
+<body>
+<h2>Files Shared with Me</h2>
+
+<div class="files-container">
+    {% if shared_files %}
+        {% for share in shared_files %}
+            <div class="file-item">
+                <div class="file-info">
+                    <div class="file-name">📄 {{ share.filename }}</div>
+                    <div class="file-from">Shared by: {{ share.from_user }} on {{ share.timestamp }}</div>
+                </div>
+                <div class="file-actions">
+                    <a href="/download-shared/{{ share.filename }}" class="download-btn">Download</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-files">
+            <p>No files have been shared with you yet.</p>
+        </div>
+    {% endif %}
+</div>
+
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

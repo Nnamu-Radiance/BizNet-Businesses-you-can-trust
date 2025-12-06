@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Drive - Send Message</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        button {
+            padding: 12px 30px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 20px;
+            margin-left: 10px;
+            background-color: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        a:hover {
+            background-color: #455A64;
+        }
+        .error {
+            color: #f44336;
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #ffebee;
+            border-radius: 4px;
+        }
+        .success {
+            color: #4CAF50;
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #e8f5e9;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+<h2>Send Message</h2>
+
+<div class="form-container">
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    
+    <form action="/send-message" method="POST">
+        <label for="recipient">Recipient:</label>
+        <input type="text" id="recipient" name="recipient" required placeholder="Enter recipient username">
+        
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required placeholder="Type your message here..."></textarea>
+        
+        <button type="submit">Send Message</button>
+        <a href="/dashboard">Back to Dashboard</a>
+    </form>
+</div>
+
+</body>
+</html>
