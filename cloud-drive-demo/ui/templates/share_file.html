@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Drive - Share File</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        button {
+            padding: 12px 30px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 20px;
+            margin-left: 10px;
+            background-color: #607D8B;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        a:hover {
+            background-color: #455A64;
+        }
+        .error {
+            color: #f44336;
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #ffebee;
+            border-radius: 4px;
+        }
+        .success {
+            color: #4CAF50;
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #e8f5e9;
+            border-radius: 4px;
+        }
+        .no-files {
+            color: #f44336;
+            padding: 10px;
+            background-color: #ffebee;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+<h2>Share File</h2>
+
+<div class="form-container">
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    
+    {% if success %}
+        <div class="success">{{ success }}</div>
+    {% endif %}
+    
+    {% if files %}
+        <form action="/share-file" method="POST">
+            <label for="filename">Select File:</label>
+            <select id="filename" name="filename" required>
+                <option value="">-- Choose a file --</option>
+                {% for file in files %}
+                    <option value="{{ file }}">{{ file }}</option>
+                {% endfor %}
+            </select>
+            
+            <label for="recipient">Share with (username):</label>
+            <input type="text" id="recipient" name="recipient" required placeholder="Enter recipient username">
+            
+            <button type="submit">Share File</button>
+            <a href="/dashboard">Back to Dashboard</a>
+        </form>
+    {% else %}
+        <div class="no-files">
+            <p>You don't have any files to share. <a href="/dashboard" style="color: #f44336; text-decoration: underline;">Upload a file first.</a></p>
+        </div>
+        <a href="/dashboard">Back to Dashboard</a>
+    {% endif %}
+</div>
+
+</body>
+</html>

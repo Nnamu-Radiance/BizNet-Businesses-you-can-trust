@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Drive - Messages</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .messages-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        .message-item {
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 12px;
+            max-width: 70%;
+            word-wrap: break-word;
+            display: flex;
+            flex-direction: column;
+        }
+        .message-sent {
+            background-color: #2196F3;
+            color: white;
+            align-self: flex-end;
+            text-align: right;
+        }
+        .message-received {
+            background-color: #e3f2fd;
+            color: #333;
+            align-self: flex-start;
+            text-align: left;
+            border-left: 4px solid #2196F3;
+        }
+        .message-header {
+            font-weight: bold;
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 3px;
+        }
+        .message-text {
+            margin: 5px 0;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+        .no-messages {
+            text-align: center;
+            color: #999;
+            padding: 50px 20px;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        a {
+            padding: 10px 20px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        a:hover {
+            background-color: #0b7dda;
+        }
+        a.back {
+            background-color: #607D8B;
+        }
+        a.back:hover {
+            background-color: #455A64;
+        }
+        .delete-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+        .delete-btn:hover {
+            background-color: #da190b;
+        }
+    </style>
+</head>
+<body>
+<h2>Messages</h2>
+
+<div class="messages-container">
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="message-item {% if msg.direction == 'sent' %}message-sent{% else %}message-received{% endif %}" data-timestamp="{{ msg.timestamp }}">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+                    <div style="flex: 1;">
+                        <div class="message-header">
+                            {% if msg.direction == 'sent' %}
+                                To: {{ msg.to_user }}
+                            {% else %}
+                                From: {{ msg.from_user }}
+                            {% endif %}
+                        </div>
+                        <div class="message-text">{{ msg.message }}</div>
+                        <div class="message-time">{{ msg.timestamp|string }}</div>
+                    </div>
+                    <button onclick="deleteMessage('{{ msg.timestamp }}')" class="delete-btn">Delete</button>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="no-messages">
+            <p>No messages yet. Start a conversation!</p>
+        </div>
+    {% endif %}
+</div>
+
+<div class="button-group">
+    <a href="/send-message">Send Message</a>
+    <a href="/dashboard" class="back">Back to Dashboard</a>
+</div>
+
+<script>
+function deleteMessage(timestamp) {
+    if (confirm('Are you sure you want to delete this message?')) {
+        fetch(`/delete-message/${timestamp}`, {
+            method: 'POST'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Remove the message element from the DOM
+                const messageEl = document.querySelector(`[data-timestamp="${timestamp}"]`);
+                if (messageEl) {
+                    messageEl.style.display = 'none';
+                }
+                alert('Message deleted successfully');
+            } else {
+                alert('Failed to delete message: ' + data.message);
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+}
+</script>
+
+</body>
+</html>
