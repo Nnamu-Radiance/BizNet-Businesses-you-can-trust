@@ -1,0 +1,85 @@
+{
+  "Rae": [
+    {
+      "from_user": "kae",
+      "to_user": "Rae",
+      "message": "hiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii\r\n",
+      "timestamp": 1765006994
+    },
+    {
+      "from_user": "kae",
+      "to_user": "Rae",
+      "message": "hi there\r\n",
+      "timestamp": 1765007015
+    },
+    {
+      "from_user": "kae",
+      "to_user": "Rae",
+      "message": "hii there\r\n",
+      "timestamp": 1765007197
+    },
+    {
+      "from_user": "kae",
+      "to_user": "Rae",
+      "message": "hii",
+      "timestamp": 1765007225
+    },
+    {
+      "from_user": "kae",
+      "to_user": "Rae",
+      "message": "hi there",
+      "timestamp": 1765008041
+    },
+    {
+      "from_user": "Rae",
+      "to_user": "kae",
+      "message": "heyyyy",
+      "timestamp": 1765010510,
+      "direction": "sent"
+    },
+    {
+      "from_user": "kae",
+      "to_user": "Rae",
+      "message": "ayoooooooooooooo",
+      "timestamp": 1765010579,
+      "direction": "received"
+    }
+  ],
+  "kae": [
+    {
+      "from_user": "Rae",
+      "to_user": "kae",
+      "message": "hiii",
+      "timestamp": 1765008111
+    },
+    {
+      "from_user": "Rae",
+      "to_user": "kae",
+      "message": "yo",
+      "timestamp": 1765008457
+    },
+    {
+      "from_user": "Rae",
+      "to_user": "kae",
+      "message": "heyyyy",
+      "timestamp": 1765010510,
+      "direction": "received"
+    }
+  ],
+  "radiance": [
+    {
+      "from_user": "radiance",
+      "to_user": "radiance",
+      "message": "hiiiiiiiiiiiiiiiiiii",
+      "timestamp": 1768083143,
+      "direction": "received"
+    },
+    {
+      "from_user": "radiance",
+      "to_user": "radiance",
+      "message": "hiiiiiiiiiiiiiiiiiii",
+      "timestamp": 1768083143,
+      "direction": "sent"
+    }
+  ]
+}

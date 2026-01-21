@@ -1,5 +1,46 @@
 {
   "Rae": [
     "Brown and White Floral Simple Group Project Presentation.png"
+  ],
+  "radiance": [
+    "cloudgRPC.zip"
+  ],
+  "ray": [
+    {
+      "name": "AI course notes Chap 1 - Dr Fotsing.pdf",
+      "size_bytes": 1064366,
+      "chunks": {
+        "size_bytes": 1048576,
+        "count": 2,
+        "distribution": {
+          "node2": 1,
+          "node3": 1
+        }
+      }
+    },
+    {
+      "name": "CA1_Artificial_Intelligence_2025.pdf",
+      "size_bytes": 195839,
+      "chunks": {
+        "size_bytes": 1048576,
+        "count": 1,
+        "distribution": {
+          "node2": 1
+        }
+      }
+    },
+    {
+      "name": "Zuri.pdf",
+      "size_bytes": 3217534,
+      "chunks": {
+        "size_bytes": 1048576,
+        "count": 4,
+        "distribution": {
+          "node2": 2,
+          "node3": 1,
+          "node4": 1
+        }
+      }
+    }
   ]
 }

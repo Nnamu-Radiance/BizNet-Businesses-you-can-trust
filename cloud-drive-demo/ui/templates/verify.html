@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Drive - Email Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h2 {
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success {
+            color: #4CAF50;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        .error {
+            color: #f44336;
+            padding: 15px;
+            background-color: #ffebee;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid #f44336;
+        }
+        .message {
+            color: #333;
+            margin: 20px 0;
+            font-size: 16px;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        a:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Email Verification</h2>
+    
+    {% if success %}
+        <div class="success">
+            <strong>✓ Success!</strong>
+        </div>
+        <p class="message">{{ msg }}</p>
+        <p class="message">Your email has been verified successfully. You can now log in to your account.</p>
+        <a href="/login">Go to Login</a>
+    {% else %}
+        <div class="error">
+            <strong>✗ Verification Failed</strong>
+        </div>
+        <p class="message">{{ msg }}</p>
+        <p class="message">If you didn't receive a verification email, please try signing up again.</p>
+        <a href="/signup">Back to Signup</a>
+    {% endif %}
+</div>
+</body>
+</html>
