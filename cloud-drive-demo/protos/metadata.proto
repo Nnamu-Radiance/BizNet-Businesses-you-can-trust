@@ -1,0 +1,29 @@
+syntax = "proto3";
+package cloud;
+
+service MetadataService {
+  rpc GetFileLocation(FileRequest) returns (FileLocationResponse);
+  rpc UpdateFileLocation(FileUpdateRequest) returns (FileUpdateResponse);
+}
+
+message FileRequest {
+  string username = 1;
+  string filename = 2;
+}
+
+message FileLocationResponse {
+  repeated string nodes = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+message FileUpdateRequest {
+  string username = 1;
+  string filename = 2;
+  repeated string nodes = 3;
+}
+
+message FileUpdateResponse {
+  bool success = 1;
+  string message = 2;
+}

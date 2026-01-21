@@ -1,0 +1,4 @@
+node_id: 1
+host: "127.0.0.1"
+port: 50051
+storage_path: "cloud-drive-demo/services/storage_nodes/storage/node1"

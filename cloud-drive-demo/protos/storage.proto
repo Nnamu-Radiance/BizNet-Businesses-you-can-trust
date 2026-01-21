@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package cloud;
+
+service StorageService {
+  rpc UploadFile(FileUploadRequest) returns (FileUploadResponse);
+  rpc DownloadFile(FileDownloadRequest) returns (FileDownloadResponse);
+  rpc DeleteFile(DeleteFileRequest) returns (DeleteFileResponse);
+  rpc ListFiles(ListFilesRequest) returns (ListFilesResponse);
+}
+
+message FileUploadRequest {
+  string username = 1;
+  string filename = 2;
+  int64 filesize = 3;
+  bytes filechunk = 4; // chunk of file
+  int32 chunk_id = 5;  // chunk number
+}
+
+message FileUploadResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message FileDownloadRequest {
+  string username = 1;
+  string filename = 2;
+  int32 chunk_id = 3;
+}
+
+message FileDownloadResponse {
+  bytes filechunk = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+message ListFilesRequest {
+  string username = 1;
+}
+
+message ListFilesResponse {
+  repeated string filenames = 1;
+}
+
+message DeleteFileRequest {
+  string username = 1;
+  string filename = 2;
+}
+
+message DeleteFileResponse {
+  bool success = 1;
+  string message = 2;
+}
+

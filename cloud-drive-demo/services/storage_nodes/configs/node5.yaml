@@ -1,0 +1,4 @@
+node_id: 5
+host: "127.0.0.1"
+port: 50055
+storage_path: "storage/node5"

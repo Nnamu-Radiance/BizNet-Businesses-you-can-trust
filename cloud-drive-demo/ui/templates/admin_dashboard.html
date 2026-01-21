@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f7fa;
+            --bg-tertiary: #eff2f5;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --accent: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-theme {
+            --bg-primary: #1e1e2e;
+            --bg-secondary: #2d2d44;
+            --bg-tertiary: #3a3a52;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --border-color: #444444;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-secondary);
+            padding: 20px;
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--bg-primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+        
+        h1 {
+            color: var(--text-primary);
+            font-size: 28px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--bg-tertiary);
+        }
+        
+        .header-actions a, .header-actions button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn-logout {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+        }
+        
+        .btn-logout:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-dashboard {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-dashboard:hover {
+            transform: translateY(-2px);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: var(--bg-secondary);
+            border-left: 4px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-card h3 {
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .value {
+            background: var(--accent);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .users-section {
+            margin-top: 30px;
+        }
+        
+        .users-section h2 {
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        
+        tr:hover {
+            background-color: var(--bg-tertiary);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-admin {
+            background-color: #FFD54F;
+            color: #333;
+        }
+        
+        .badge-verified {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .badge-unverified {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        .storage-value {
+            font-family: monospace;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+        
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn-edit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-quota {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+
+        .btn-quota:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-delete {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            transform: translateY(-2px);
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+        
+        .message.success {
+            background-color: #C8E6C9;
+            color: #2E7D32;
+            border-color: #4CAF50;
+        }
+        
+        .message.error {
+            background-color: #FFCDD2;
+            color: #C62828;
+            border-color: #f44336;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal.active {
+            display: block;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-primary);
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--text-primary);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        
+        .close-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .form-actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-cancel {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-cancel:hover {
+            background-color: var(--border-color);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>👨‍💼 Admin Dashboard</h1>
+        <div class="header-actions">
+            <a href="/dashboard" class="btn-dashboard">Back to Dashboard</a>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+    </div>
+    
+    {% if message %}
+    <div class="message {% if success %}success{% else %}error{% endif %}">
+        {{ message }}
+    </div>
+    {% endif %}
+    
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <div class="value">{{ total_users }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Admin Users</h3>
+            <div class="value">{{ admin_count }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Verified Users</h3>
+            <div class="value">{{ verified_count }}</div>
+        </div>
+    </div>
+    
+    <div class="users-section">
+        <h2>All Users</h2>
+        {% if users %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Storage Quota (GB)</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            {% if user.is_admin %}
+                            <span class="badge badge-admin">ADMIN</span>
+                            {% endif %}
+                            {% if user.email_verified %}
+                            <span class="badge badge-verified">Verified</span>
+                            {% else %}
+                            <span class="badge badge-unverified">Unverified</span>
+                            {% endif %}
+                        </td>
+                        <td class="storage-value">
+                            {{ "%.2f"|format(user.storage_quota / 1073741824) }}
+                        </td>
+                        <td>{{ user.created_at[:10] if user.created_at else 'N/A' }}</td>
+                        <td>
+                            <div class="actions">
+                                <button class="btn btn-edit" onclick="openEditModal('{{ user.uid }}', '{{ user.email }}', '{{ user.is_admin }}')">
+                                    Edit
+                                </button>
+                                <button class="btn btn-quota" onclick="openQuotaModal('{{ user.uid }}', '{{ user.username }}', '{{ user.storage_quota }}')">
+                                    Quota
+                                </button>
+                                <button class="btn btn-delete" onclick="deleteUser('{{ user.uid }}', '{{ user.username }}')">
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No users found.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Edit User Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Edit User</h2>
+            <button class="close-btn" onclick="closeEditModal()">&times;</button>
+        </div>
+        <form method="POST" action="/admin/user/edit" id="editForm">
+            <input type="hidden" id="editUserId" name="user_id">
+            
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="editEmail" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="editIsAdmin" name="is_admin" value="true">
+                    <label for="editIsAdmin">Grant Admin Privileges</label>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+                <button type="submit" class="btn-submit">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Quota Modal -->
+<div id="quotaModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="quotaModalTitle">Update Storage Quota</h2>
+            <button class="close-btn" onclick="closeQuotaModal()">&times;</button>
+        </div>
+        <form method="POST" action="/admin/user/quota" id="quotaForm">
+            <input type="hidden" id="quotaUserId" name="user_id">
+            
+            <div class="form-group">
+                <label>Storage Quota (GB)</label>
+                <input type="number" id="quotaValue" name="quota_gb" min="0.1" step="0.1" required>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="closeQuotaModal()">Cancel</button>
+                <button type="submit" class="btn-submit">Update Quota</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Theme toggle
+    function initTheme() {
+        const theme = localStorage.getItem('theme') || 'light';
+        document.body.classList.toggle('dark-theme', theme === 'dark');
+        updateThemeButton();
+    }
+
+    function toggleTheme() {
+        const isDark = document.body.classList.toggle('dark-theme');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateThemeButton();
+    }
+
+    function updateThemeButton() {
+        const btn = document.querySelector('.theme-toggle');
+        const isDark = document.body.classList.contains('dark-theme');
+        btn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function openEditModal(uid, email, isAdmin) {
+        document.getElementById('editUserId').value = uid;
+        document.getElementById('editEmail').value = email;
+        document.getElementById('editIsAdmin').checked = (isAdmin === 'True');
+        document.getElementById('editModal').classList.add('active');
+    }
+    
+    function closeEditModal() {
+        document.getElementById('editModal').classList.remove('active');
+    }
+
+    function openQuotaModal(uid, username, currentQuotaBytes) {
+        // Convert bytes string to number, then to GB
+        const quotaBytes = typeof currentQuotaBytes === 'string' ? parseInt(currentQuotaBytes) : currentQuotaBytes;
+        const currentQuotaGB = quotaBytes / 1073741824;
+        document.getElementById('quotaUserId').value = uid;
+        document.getElementById('quotaValue').value = currentQuotaGB.toFixed(2);
+        document.getElementById('quotaModalTitle').textContent = `Update Storage Quota for ${username}`;
+        document.getElementById('quotaModal').classList.add('active');
+    }
+    
+    function closeQuotaModal() {
+        document.getElementById('quotaModal').classList.remove('active');
+    }
+    
+    function deleteUser(uid, username) {
+        if (confirm(`Are you sure you want to delete user "${username}"? This action cannot be undone.`)) {
+            fetch(`/admin/user/${uid}/delete`, {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('User deleted successfully');
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => alert('Error: ' + error));
+        }
+    }
+    
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const editModal = document.getElementById('editModal');
+        const quotaModal = document.getElementById('quotaModal');
+        
+        if (event.target === editModal) {
+            editModal.classList.remove('active');
+        }
+        if (event.target === quotaModal) {
+            quotaModal.classList.remove('active');
+        }
+    }
+
+    window.onload = function() {
+        initTheme();
+    };
+</script>
+</body>
+</html>

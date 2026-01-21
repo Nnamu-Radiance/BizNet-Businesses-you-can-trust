@@ -94,7 +94,11 @@
             <select id="filename" name="filename" required>
                 <option value="">-- Choose a file --</option>
                 {% for file in files %}
-                    <option value="{{ file }}">{{ file }}</option>
+                    {% if file.name %}
+                        <option value="{{ file.name }}">{{ file.name }}</option>
+                    {% else %}
+                        <option value="{{ file }}">{{ file }}</option>
+                    {% endif %}
                 {% endfor %}
             </select>
             
